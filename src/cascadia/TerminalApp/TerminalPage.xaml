@@ -104,6 +104,12 @@
                        x:Load="False"
                        DefaultButton="Close" />
 
+        <ContentDialog x:Name="ConfirmCloseTabDialog"
+                       x:Uid="ConfirmCloseTabDialog"
+                       Grid.Row="2"
+                       x:Load="False"
+                       DefaultButton="Close" />
+
         <ContentDialog x:Name="MultiLinePasteDialog"
                        x:Uid="MultiLinePasteDialog"
                        Grid.Row="2"

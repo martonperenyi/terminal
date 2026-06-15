@@ -913,6 +913,14 @@ namespace winrt::TerminalApp::implementation
     }
 
     // Method Description:
+    // - Displays a dialog asking the user to confirm closing a single tab
+    //   when they clicked the tab's "x" button (or middle-clicked the tab).
+    winrt::Windows::Foundation::IAsyncOperation<ContentDialogResult> TerminalPage::_ShowConfirmCloseTabDialog()
+    {
+        return _ShowDialogHelper(L"ConfirmCloseTabDialog");
+    }
+
+    // Method Description:
     // - Displays a dialog to warn the user about the fact that the text that
     //   they are trying to paste contains the "new line" character which can
     //   have the effect of starting commands without the user's knowledge if
@@ -3493,7 +3501,9 @@ namespace winrt::TerminalApp::implementation
         const auto tabViewItem = eventArgs.Tab();
         if (auto tab{ _GetTabByTabViewItem(tabViewItem) })
         {
-            _HandleCloseTabRequested(tab);
+            // The tab's X button and middle-click both raise TabCloseRequested;
+            // these are the accidental-close gestures we want to confirm.
+            _HandleCloseTabRequested(tab, true);
         }
     }
 

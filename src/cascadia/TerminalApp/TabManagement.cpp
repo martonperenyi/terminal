@@ -166,6 +166,8 @@ namespace winrt::TerminalApp::implementation
 
             if (page && tab)
             {
+                // Triggered by the right-click context menu "Close tab":
+                // an intentional close, so don't prompt.
                 page->_HandleCloseTabRequested(*tab);
             }
         });
@@ -395,7 +397,7 @@ namespace winrt::TerminalApp::implementation
     // - Removes the tab (both TerminalControl and XAML) after prompting for approval
     // Arguments:
     // - tab: the tab to remove
-    winrt::Windows::Foundation::IAsyncAction TerminalPage::_HandleCloseTabRequested(winrt::TerminalApp::Tab tab)
+    winrt::Windows::Foundation::IAsyncAction TerminalPage::_HandleCloseTabRequested(winrt::TerminalApp::Tab tab, bool confirmClose)
     {
         winrt::com_ptr<TerminalPage> strong;
 
@@ -409,6 +411,25 @@ namespace winrt::TerminalApp::implementation
 
             // If the user didn't explicitly click on close tab - leave
             if (!strong || warningResult != ContentDialogResult::Primary)
+            {
+                co_return;
+            }
+        }
+
+        // When the close was triggered by a casual gesture (the tab's "x"
+        // button or a middle-click) ask the user to confirm before we throw
+        // the tab away. Explicit close actions (keybindings, "Close tab" in
+        // the context menu, bulk "close other/right tabs") pass confirmClose
+        // == false and are not interrupted.
+        if (confirmClose)
+        {
+            const auto weak = get_weak();
+
+            auto confirmResult = co_await _ShowConfirmCloseTabDialog();
+
+            strong = weak.get();
+
+            if (!strong || confirmResult != ContentDialogResult::Primary)
             {
                 co_return;
             }
@@ -964,7 +985,8 @@ namespace winrt::TerminalApp::implementation
         // `tab.Shutdown()` in `_RemoveTab()` sets the content to null = This checks if the tab is closed.
         if (tab.Content())
         {
-            _HandleCloseTabRequested(tab);
+            // Triggered by a middle-click on the tab: confirm first.
+            _HandleCloseTabRequested(tab, true);
         }
     }
 
