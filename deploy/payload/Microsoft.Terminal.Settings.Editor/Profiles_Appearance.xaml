@@ -1,0 +1,252 @@
+﻿<!--
+    Copyright (c) Microsoft Corporation. All rights reserved. Licensed under
+    the MIT License. See LICENSE in the project root for license information.
+-->
+<Page x:ConnectionId='1' x:Class="Microsoft.Terminal.Settings.Editor.Profiles_Appearance"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="using:Microsoft.Terminal.Settings.Editor"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:model="using:Microsoft.Terminal.Settings.Model"
+      xmlns:mtu="using:Microsoft.Terminal.UI"
+      xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+      mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="CommonResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <DataTemplate x:Key="EnumComboBoxTemplate"
+                                                      >
+                <TextBlock x:ConnectionId='8'                                       />
+            </DataTemplate>
+
+            <DataTemplate x:Key="FontFaceComboBoxItemTemplate"
+                                                 >
+                <TextBlock x:ConnectionId='6'                           
+                                                         />
+            </DataTemplate>
+
+            <Style x:Key="PaddingNumberBoxStyle"
+                   TargetType="muxc:NumberBox">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="muxc:NumberBox">
+                            <Grid x:Name="Root">
+                                <TextBox x:Name="InputBox"
+                                         Padding="0,6"
+                                         HorizontalAlignment="Center"
+                                         VerticalAlignment="Center"
+                                         Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                         TextAlignment="Center" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Grid MaxWidth="{StaticResource StandardControlMaxWidth}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock x:ConnectionId='9' x:Uid="Profile_BaseLayerDisclaimer"
+                   Grid.Row="0"
+                   Style="{StaticResource DisclaimerStyle}"
+                                                             />
+        <StackPanel Grid.Row="1"
+                    Margin="0,12,0,0"
+                    Style="{StaticResource SettingsStackStyle}">
+            <!--  Control Preview  -->
+            <Border MaxWidth="{StaticResource StandardControlMaxWidth}"
+                    Margin="0,0,0,32"
+                    CornerRadius="{StaticResource ControlCornerRadius}">
+                <Border x:ConnectionId='28' x:Name="ControlPreview"
+                        Width="400"
+                        Height="180"
+                        HorizontalAlignment="Left"
+                        BorderBrush="{ThemeResource ControlStrongStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{StaticResource ControlCornerRadius}" />
+            </Border>
+
+            <local:Appearances x:ConnectionId='10'                                                             
+                                                                            
+                                                                              />
+
+            <!--  Grouping: Transparency  -->
+            <StackPanel Style="{StaticResource PivotStackStyle}">
+                <TextBlock x:Uid="Profile_TransparencyHeader"
+                           Style="{StaticResource TextBlockSubHeaderStyle}" />
+
+                <!--  Opacity  -->
+                <local:SettingContainer x:ConnectionId='22' x:Name="OpacityContainer"
+                                        x:Uid="Profile_Opacity"
+                                                                                         
+                                                                                                  
+                                                                                                                   >
+                    <StackPanel x:ConnectionId='25' x:Name="OpacityControl">
+                        <Grid Style="{StaticResource CustomSliderControlGridStyle}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Slider x:ConnectionId='26' x:Uid="Profile_OpacitySlider"
+                                    Grid.Column="0"
+                                                                                                                                                                                 />
+                            <TextBlock x:ConnectionId='27' Grid.Column="1"
+                                       Style="{StaticResource SliderValueLabelStyle}"
+                                                                                                                                 />
+                        </Grid>
+                    </StackPanel>
+                </local:SettingContainer>
+
+                <!--  Use Acrylic  -->
+                <local:SettingContainer x:ConnectionId='23' x:Uid="Profile_UseAcrylic"
+                                                                                            
+                                                                                                     
+                                                                                                                      >
+                    <ToggleSwitch x:ConnectionId='24' x:Name="UseAcrylicToggleSwitch"
+                                                                                 
+                                  Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+                </local:SettingContainer>
+
+            </StackPanel>
+
+            <!--  Grouping: Window  -->
+            <StackPanel Style="{StaticResource PivotStackStyle}">
+                <TextBlock x:Uid="Profile_WindowHeader"
+                           Style="{StaticResource TextBlockSubHeaderStyle}" />
+
+                <!--  Padding  -->
+                <local:SettingContainer x:ConnectionId='15' x:Uid="Profile_Padding"
+                                                                                         
+                                                                                            
+                                                                                                  
+                                                                                                                   
+                                        Style="{StaticResource ExpanderSettingContainerStyle}">
+                    <Border Margin="0,12,0,12"
+                            Padding="2,0,2,0"
+                            HorizontalAlignment="Left"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultSolidBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource OverlayCornerRadius}">
+                        <Grid>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="48" />
+                                <RowDefinition Height="48" />
+                                <RowDefinition Height="48" />
+                            </Grid.RowDefinitions>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="72" />
+                                <ColumnDefinition Width="72" />
+                                <ColumnDefinition Width="72" />
+                            </Grid.ColumnDefinitions>
+
+                            <muxc:NumberBox x:ConnectionId='18' Grid.Row="1"
+                                            Grid.Column="0"
+                                            LargeChange="10"
+                                            Maximum="100"
+                                            Minimum="0"
+                                            SmallChange="1"
+                                            Style="{StaticResource PaddingNumberBoxStyle}"
+                                                                                              />
+
+                            <muxc:NumberBox x:ConnectionId='19' Grid.Row="0"
+                                            Grid.Column="1"
+                                            LargeChange="10"
+                                            Maximum="100"
+                                            Minimum="0"
+                                            SmallChange="1"
+                                            Style="{StaticResource PaddingNumberBoxStyle}"
+                                                                                             />
+
+                            <muxc:NumberBox x:ConnectionId='20' Grid.Row="1"
+                                            Grid.Column="2"
+                                            LargeChange="10"
+                                            Maximum="100"
+                                            Minimum="0"
+                                            SmallChange="1"
+                                            Style="{StaticResource PaddingNumberBoxStyle}"
+                                                                                               />
+
+                            <muxc:NumberBox x:ConnectionId='21' Grid.Row="2"
+                                            Grid.Column="1"
+                                            LargeChange="10"
+                                            Maximum="100"
+                                            Minimum="0"
+                                            SmallChange="1"
+                                            Style="{StaticResource PaddingNumberBoxStyle}"
+                                                                                                />
+
+                        </Grid>
+                    </Border>
+                </local:SettingContainer>
+
+                <!--  Scrollbar Visibility  -->
+                <local:SettingContainer x:ConnectionId='16' x:Uid="Profile_ScrollbarVisibility"
+                                                                                             
+                                                                                                      
+                                                                                                                       >
+                    <ComboBox x:ConnectionId='17' AutomationProperties.AccessibilityView="Content"
+                              ItemTemplate="{StaticResource EnumComboBoxTemplate}"
+                                                                                         
+                                                                                             
+                              Style="{StaticResource ComboBoxSettingStyle}" />
+                </local:SettingContainer>
+            </StackPanel>
+            <StackPanel MaxWidth="{StaticResource StandardControlMaxWidth}">
+                <StackPanel x:ConnectionId='11' Orientation="Horizontal"
+                                                                                                  >
+                    <TextBlock x:Uid="Profile_UnfocusedAppearanceTextBlock"
+                               Style="{StaticResource TextBlockSubtitleStyle}" />
+                    <Button x:ConnectionId='13' x:Uid="Profile_CreateUnfocusedAppearanceButton"
+                            Margin="8,0,0,0"
+                            VerticalAlignment="Bottom"
+                                                                   
+                            Style="{StaticResource BaseButtonStyle}"
+                                                                                                                                         >
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <FontIcon Margin="0,4,0,0"
+                                          FontSize="{StaticResource StandardIconSize}"
+                                          Glyph="&#xE710;" />
+                                <TextBlock x:Uid="Profile_AddAppearanceButton"
+                                           Margin="8,0,0,0"
+                                           FontSize="{StaticResource StandardIconSize}" />
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                    <Button x:ConnectionId='14' x:Uid="Profile_DeleteUnfocusedAppearanceButton"
+                            Margin="8,0,0,0"
+                            VerticalAlignment="Bottom"
+                                                                   
+                            Style="{StaticResource DeleteButtonStyle}"
+                                                                                             >
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <FontIcon FontSize="{StaticResource StandardIconSize}"
+                                          Glyph="&#xE74D;" />
+                                <TextBlock x:Uid="Profile_DeleteAppearanceButton"
+                                           Margin="8,0,0,0"
+                                           FontSize="{StaticResource StandardIconSize}" />
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                </StackPanel>
+                <local:Appearances x:ConnectionId='12'                                                               
+                                                                                
+                                                                                                     
+                                                                                  />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>
+

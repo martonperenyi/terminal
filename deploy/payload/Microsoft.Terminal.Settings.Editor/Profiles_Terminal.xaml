@@ -1,0 +1,83 @@
+﻿<!--
+    Copyright (c) Microsoft Corporation. All rights reserved. Licensed under
+    the MIT License. See LICENSE in the project root for license information.
+-->
+<Page x:ConnectionId='1' x:Class="Microsoft.Terminal.Settings.Editor.Profiles_Terminal"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="using:Microsoft.Terminal.Settings.Editor"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:model="using:Microsoft.Terminal.Settings.Model"
+      xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+      mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="CommonResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock x:ConnectionId='2' x:Uid="Profile_BaseLayerDisclaimer"
+                   Style="{StaticResource DisclaimerStyle}"
+                                                             />
+        <StackPanel Grid.Row="1"
+                    Style="{StaticResource SettingsStackStyle}">
+
+            <!--  Suppress Application Title  -->
+            <local:SettingContainer x:ConnectionId='3' x:Uid="Profile_SuppressApplicationTitle"
+                                                                                                      
+                                                                                                               
+                                                                                                                                >
+                <ToggleSwitch x:ConnectionId='12'                                                              
+                              Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+            </local:SettingContainer>
+
+            <!--  Force VT Input  -->
+            <local:SettingContainer x:ConnectionId='4' x:Uid="Profile_ForceVTInput"
+                                                                                          
+                                                                                                   
+                                                                                                                    >
+                <ToggleSwitch x:ConnectionId='11'                                                  
+                              Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+            </local:SettingContainer>
+
+            <!--  Allow VT Checksum Report  -->
+            <local:SettingContainer x:ConnectionId='5' x:Uid="Profile_AllowVtChecksumReport"
+                                                                                                   
+                                                                                                            
+                                                                                                                             >
+                <ToggleSwitch x:ConnectionId='10'                                                           
+                              Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+            </local:SettingContainer>
+
+            <!--  Allow VT Clipboard Writing  -->
+            <local:SettingContainer x:ConnectionId='6' x:Uid="Profile_AllowVtClipboardWrite"
+                                                                                                   
+                                                                                                            
+                                                                                                                             >
+                <ToggleSwitch x:ConnectionId='9'                                                           
+                              Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+            </local:SettingContainer>
+
+            <!--  Answerback Message  -->
+            <local:SettingContainer x:ConnectionId='7' x:Uid="Profile_AnswerbackMessage"
+                                                                                               
+                                                                                                         
+                                                                                                        
+                                                                                                                         
+                                    Style="{StaticResource ExpanderSettingContainerStyle}">
+                <TextBox x:ConnectionId='8' Style="{StaticResource TextBoxSettingStyle}"
+                                                                                />
+            </local:SettingContainer>
+        </StackPanel>
+    </Grid>
+</Page>
+

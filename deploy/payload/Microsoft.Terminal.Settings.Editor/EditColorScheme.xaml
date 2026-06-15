@@ -1,0 +1,505 @@
+﻿<!--
+    Copyright (c) Microsoft Corporation. All rights reserved. Licensed under
+    the MIT License. See LICENSE in the project root for license information.
+-->
+<Page x:ConnectionId='1' x:Class="Microsoft.Terminal.Settings.Editor.EditColorScheme"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="using:Microsoft.Terminal.Settings.Editor"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:model="using:Microsoft.Terminal.Settings.Model"
+      xmlns:mtu="using:Microsoft.Terminal.UI"
+      xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+      mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="CommonResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="GroupHeaderStyle"
+                   BasedOn="{StaticResource SubtitleTextBlockStyle}"
+                   TargetType="TextBlock">
+                <Setter Property="Margin" Value="0,0,0,4" />
+            </Style>
+
+            <Style x:Key="ColorLabelStyle"
+                   TargetType="TextBlock">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+
+            <Style x:Key="ColorTableGridStyle"
+                   TargetType="Grid">
+                <Setter Property="RowSpacing" Value="10" />
+                <Setter Property="ColumnSpacing" Value="10" />
+            </Style>
+
+            <Style x:Key="ColorControlStyle"
+                   TargetType="ContentControl">
+                <Setter Property="IsTabStop" Value="False" />
+            </Style>
+
+            <Style x:Key="ColorSchemesColorButtonStyle"
+                   BasedOn="{StaticResource ColorButtonStyle}"
+                   TargetType="Button" />
+
+            <Style TargetType="ColorPicker">
+                <Setter Property="IsColorSliderVisible" Value="False" />
+                <Setter Property="IsColorChannelTextInputVisible" Value="False" />
+                <Setter Property="IsHexInputVisible" Value="True" />
+                <Setter Property="IsAlphaSliderVisible" Value="True" />
+                <Setter Property="IsAlphaTextInputVisible" Value="True" />
+            </Style>
+
+            <DataTemplate x:Key="ColorTableEntryTemplate"
+                                                            >
+                <Button x:ConnectionId='5'                                                                 
+                                                                                             
+                        Style="{StaticResource ColorSchemesColorButtonStyle}"
+                                                                                     >
+                    <Button.Flyout>
+                        <Flyout>
+                            <muxc:ColorPicker x:ConnectionId='6'                                  
+                                                                             
+                                                                                  />
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+            </DataTemplate>
+
+            <DataTemplate x:Key="ColorTableTextBlockTemplate"
+                                                            >
+                <TextBlock x:ConnectionId='3'                                          
+                           FontFamily="Cascadia Code"
+                           FontSize="14"
+                                                                                                
+                                               
+                                                                  />
+            </DataTemplate>
+
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <StackPanel Style="{StaticResource SettingsStackStyle}">
+        <Border MaxWidth="{StaticResource StandardControlMaxWidth}"
+                CornerRadius="{StaticResource ControlCornerRadius}">
+            <!--  Preview of the selected scheme  -->
+            <Grid x:ConnectionId='41' Width="348"
+                  MaxWidth="{StaticResource StandardControlMaxWidth}"
+                  Margin="0,12"
+                  Padding="8"
+                  HorizontalAlignment="Left"
+                                                                                                                 
+                  BorderBrush="{ThemeResource ControlStrongStrokeColorDefaultBrush}"
+                  BorderThickness="1"
+                  CornerRadius="{StaticResource ControlCornerRadius}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ContentControl x:ConnectionId='42' Grid.Row="0"
+                                Grid.Column="0"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='43' Grid.Row="1"
+                                Grid.Column="0"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='44' Grid.Row="2"
+                                Grid.Column="0"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='45' Grid.Row="3"
+                                Grid.Column="0"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='46' Grid.Row="4"
+                                Grid.Column="0"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='47' Grid.Row="5"
+                                Grid.Column="0"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='48' Grid.Row="6"
+                                Grid.Column="0"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='49' Grid.Row="7"
+                                Grid.Column="0"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='50' Grid.Row="8"
+                                Grid.Column="0"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='51' Grid.Row="1"
+                                Grid.Column="1"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='52' Grid.Row="2"
+                                Grid.Column="1"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='53' Grid.Row="3"
+                                Grid.Column="1"
+                                                                                          
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='54' Grid.Row="4"
+                                Grid.Column="1"
+                                                                                          
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='55' Grid.Row="5"
+                                Grid.Column="1"
+                                                                                          
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='56' Grid.Row="6"
+                                Grid.Column="1"
+                                                                                          
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='57' Grid.Row="7"
+                                Grid.Column="1"
+                                                                                          
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+                <ContentControl x:ConnectionId='58' Grid.Row="8"
+                                Grid.Column="1"
+                                                                                          
+                                ContentTemplate="{StaticResource ColorTableTextBlockTemplate}"
+                                IsTabStop="False" />
+
+            </Grid>
+        </Border>
+
+        <local:SettingContainer x:ConnectionId='7' x:Uid="ColorScheme_InboxSchemeDuplicate"
+                                                                                                                                   >
+            <Button x:ConnectionId='40' x:Name="DuplicateSchemeButton"
+                    x:Uid="ColorScheme_DuplicateButton"
+                                                              
+                    Style="{StaticResource BrowseButtonStyle}" />
+        </local:SettingContainer>
+
+        <local:SettingContainer x:ConnectionId='8' x:Uid="ColorScheme_ColorsHeader"
+                                StartExpanded="True"
+                                Style="{StaticResource ExpanderSettingContainerStyle}"
+                                                                                       >
+            <Grid x:ConnectionId='19' x:Name="ColorTableGrid"
+                  Style="{StaticResource ColorTableGridStyle}"
+                  XYFocusKeyboardNavigation="Enabled">
+                <Grid.ColumnDefinitions>
+                    <!--  Labels  -->
+                    <ColumnDefinition Width="Auto" />
+
+                    <!--  Regular Colors  -->
+                    <ColumnDefinition Width="Auto" />
+
+                    <!--  Bright Colors  -->
+                    <ColumnDefinition Width="Auto" />
+
+                    <ColumnDefinition Width="50" />
+
+                    <!--  Labels  -->
+                    <ColumnDefinition Width="Auto" />
+
+                    <!--  Regular Colors  -->
+                    <ColumnDefinition Width="Auto" />
+
+                    <!--  Bright Colors  -->
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock x:Uid="ColorScheme_Black"
+                           Grid.Row="0"
+                           Grid.Column="0"
+                           Style="{StaticResource ColorLabelStyle}" />
+                <ContentControl x:ConnectionId='20' x:Name="NonBrightBlack"
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <TextBlock x:Uid="ColorScheme_Red"
+                           Grid.Row="1"
+                           Grid.Column="0"
+                           Style="{StaticResource ColorLabelStyle}" />
+                <ContentControl x:ConnectionId='21' x:Name="NonBrightRed"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <TextBlock x:Uid="ColorScheme_Green"
+                           Grid.Row="2"
+                           Grid.Column="0"
+                           Style="{StaticResource ColorLabelStyle}" />
+                <ContentControl x:ConnectionId='22' x:Name="NonBrightGreen"
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <TextBlock x:Uid="ColorScheme_Yellow"
+                           Grid.Row="3"
+                           Grid.Column="0"
+                           Style="{StaticResource ColorLabelStyle}" />
+                <ContentControl x:ConnectionId='23' x:Name="NonBrightYellow"
+                                Grid.Row="3"
+                                Grid.Column="1"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <TextBlock x:Uid="ColorScheme_Blue"
+                           Grid.Row="4"
+                           Grid.Column="0"
+                           Style="{StaticResource ColorLabelStyle}" />
+                <ContentControl x:ConnectionId='24' x:Name="NonBrightBlue"
+                                Grid.Row="4"
+                                Grid.Column="1"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <TextBlock x:Uid="ColorScheme_Purple"
+                           Grid.Row="5"
+                           Grid.Column="0"
+                           Style="{StaticResource ColorLabelStyle}" />
+                <ContentControl x:ConnectionId='25' x:Name="NonBrightPurple"
+                                Grid.Row="5"
+                                Grid.Column="1"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <TextBlock x:Uid="ColorScheme_Cyan"
+                           Grid.Row="6"
+                           Grid.Column="0"
+                           Style="{StaticResource ColorLabelStyle}" />
+                <ContentControl x:ConnectionId='26' x:Name="NonBrightCyan"
+                                Grid.Row="6"
+                                Grid.Column="1"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <TextBlock x:Uid="ColorScheme_White"
+                           Grid.Row="7"
+                           Grid.Column="0"
+                           Style="{StaticResource ColorLabelStyle}" />
+                <ContentControl x:ConnectionId='27' x:Name="NonBrightWhite"
+                                Grid.Row="7"
+                                Grid.Column="1"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <ContentControl x:ConnectionId='28' x:Name="BrightBlack"
+                                Grid.Row="0"
+                                Grid.Column="2"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <ContentControl x:ConnectionId='29' x:Name="BrightRed"
+                                Grid.Row="1"
+                                Grid.Column="2"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <ContentControl x:ConnectionId='30' x:Name="BrightGreen"
+                                Grid.Row="2"
+                                Grid.Column="2"
+                                                                                          
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <ContentControl x:ConnectionId='31' x:Name="BrightYellow"
+                                Grid.Row="3"
+                                Grid.Column="2"
+                                                                                          
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <ContentControl x:ConnectionId='32' x:Name="BrightBlue"
+                                Grid.Row="4"
+                                Grid.Column="2"
+                                                                                          
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <ContentControl x:ConnectionId='33' x:Name="BrightPurple"
+                                Grid.Row="5"
+                                Grid.Column="2"
+                                                                                          
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <ContentControl x:ConnectionId='34' x:Name="BrightCyan"
+                                Grid.Row="6"
+                                Grid.Column="2"
+                                                                                          
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+                <ContentControl x:ConnectionId='35' x:Name="BrightWhite"
+                                Grid.Row="7"
+                                Grid.Column="2"
+                                                                                          
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+
+                <!--  Foreground  -->
+                <TextBlock x:Uid="ColorScheme_Foreground"
+                           Grid.Row="0"
+                           Grid.Column="4"
+                           Style="{StaticResource ColorLabelStyle}" />
+                <ContentControl x:ConnectionId='36' x:Name="ForegroundButton"
+                                Grid.Row="0"
+                                Grid.Column="5"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+
+                <!--  Background  -->
+                <TextBlock x:Uid="ColorScheme_Background"
+                           Grid.Row="1"
+                           Grid.Column="4"
+                           Style="{StaticResource ColorLabelStyle}" />
+                <ContentControl x:ConnectionId='37' x:Name="BackgroundButton"
+                                Grid.Row="1"
+                                Grid.Column="5"
+                                                                                         
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+
+                <!--  Cursor Color  -->
+                <TextBlock x:Uid="ColorScheme_CursorColor"
+                           Grid.Row="2"
+                           Grid.Column="4"
+                           Style="{StaticResource ColorLabelStyle}" />
+                <ContentControl x:ConnectionId='38' x:Name="CursorColorButton"
+                                Grid.Row="2"
+                                Grid.Column="5"
+                                                                                     
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+
+                <!--  Selection Background  -->
+                <TextBlock x:Uid="ColorScheme_SelectionBackground"
+                           Grid.Row="3"
+                           Grid.Column="4"
+                           Style="{StaticResource ColorLabelStyle}" />
+                <ContentControl x:ConnectionId='39' x:Name="SelectionBackgroundButton"
+                                Grid.Row="3"
+                                Grid.Column="5"
+                                                                                                  
+                                ContentTemplate="{StaticResource ColorTableEntryTemplate}"
+                                Style="{StaticResource ColorControlStyle}" />
+            </Grid>
+        </local:SettingContainer>
+
+        <local:SettingContainer x:ConnectionId='9' x:Name="SetAsDefaultContainer"
+                                x:Uid="ColorScheme_SetAsDefault">
+            <Button x:ConnectionId='18' x:Name="SetAsDefaultButton"
+                    x:Uid="ColorScheme_SetAsDefaultButton"
+                                                                 
+                    Style="{StaticResource BrowseButtonStyle}" />
+        </local:SettingContainer>
+
+        <local:SettingContainer x:ConnectionId='10' x:Name="RenameContainer"
+                                x:Uid="ColorScheme_Rename"
+                                Style="{StaticResource ExpanderSettingContainerStyle}"
+                                                                                       >
+            <StackPanel Orientation="Horizontal"
+                        XYFocusKeyboardNavigation="Enabled">
+                <!--  Shown when color scheme name is already in use  -->
+                <muxc:TeachingTip x:ConnectionId='14' x:Name="RenameErrorTip"
+                                  x:Uid="ColorScheme_RenameErrorTip" />
+                <!--  Name text box  -->
+                <TextBox x:ConnectionId='15' x:Name="NameBox"
+                                                                
+                         Style="{StaticResource TextBoxSettingStyle}" />
+                <!--  Accept rename button  -->
+                <Button x:ConnectionId='16' x:Name="RenameAcceptButton"
+                        x:Uid="RenameAccept"
+                                                  
+                        Style="{StaticResource AccentSmallButtonStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <FontIcon FontSize="{StaticResource StandardIconSize}"
+                                  Glyph="&#xE8FB;" />
+                    </StackPanel>
+                </Button>
+                <!--  Cancel rename button  -->
+                <Button x:ConnectionId='17' x:Name="RenameCancelButton"
+                        x:Uid="RenameCancel"
+                                                  
+                        Style="{StaticResource SmallButtonStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <FontIcon FontSize="{StaticResource StandardIconSize}"
+                                  Glyph="&#xE711;" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </local:SettingContainer>
+
+        <Grid x:ConnectionId='11' Margin="2,6,0,0"
+              ColumnSpacing="4"
+                                                                     >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button x:ConnectionId='12' x:Name="DeleteButton"
+                    Grid.Column="0"
+                    Style="{StaticResource DeleteButtonStyle}">
+                <Button.Content>
+                    <StackPanel Orientation="Horizontal">
+                        <FontIcon FontSize="{StaticResource StandardIconSize}"
+                                  Glyph="&#xE74D;" />
+                        <TextBlock x:Uid="ColorScheme_DeleteButton"
+                                   Style="{StaticResource IconButtonTextBlockStyle}" />
+                    </StackPanel>
+                </Button.Content>
+                <Button.Flyout>
+                    <Flyout FlyoutPresenterStyle="{StaticResource CustomFlyoutPresenterStyle}">
+                        <StackPanel>
+                            <TextBlock x:Uid="ColorScheme_DeleteConfirmationMessage"
+                                       Style="{StaticResource CustomFlyoutTextStyle}" />
+                            <Button x:ConnectionId='13' x:Uid="ColorScheme_DeleteConfirmationButton"
+                                                                                        />
+                        </StackPanel>
+                    </Flyout>
+                </Button.Flyout>
+            </Button>
+        </Grid>
+    </StackPanel>
+</Page>
+

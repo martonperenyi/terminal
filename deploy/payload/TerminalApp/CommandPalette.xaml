@@ -1,0 +1,399 @@
+﻿<!--
+    Copyright (c) Microsoft Corporation. All rights reserved. Licensed under
+    the MIT License. See LICENSE in the project root for license information.
+-->
+<UserControl x:ConnectionId='1' x:Class="TerminalApp.CommandPalette"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:SettingsModel="using:Microsoft.Terminal.Settings.Model"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="using:TerminalApp"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:mtu="using:Microsoft.Terminal.UI"
+             xmlns:mux="using:Microsoft.UI.Xaml.Controls"
+             AllowFocusOnInteraction="True"
+                                                                          
+             IsTabStop="True"
+                                          
+                                                 
+                                                    
+                                         
+             TabNavigation="Cycle"
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <!--  KeyChordText styles  -->
+            <Style x:Key="KeyChordBorderStyle"
+                   TargetType="Border">
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="2" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+            </Style>
+            <Style x:Key="KeyChordTextBlockStyle"
+                   TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+            </Style>
+            <!--  ParsedCommandLineText styles  -->
+            <Style x:Key="ParsedCommandLineBorderStyle"
+                   TargetType="Border">
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+            </Style>
+
+            <Style x:Key="SubtitleTextStyle"
+                   TargetType="TextBlock">
+                <Setter Property="FontSize" Value="10" />
+                <Setter Property="Foreground" Value="{ThemeResource SystemBaseMediumColor}" />
+            </Style>
+
+            <DataTemplate x:Key="ListItemTemplate"
+                                                            >
+                <ListViewItem x:ConnectionId='27' HorizontalContentAlignment="Stretch"
+                                                                                                           
+                                                                                          />
+            </DataTemplate>
+
+            <DataTemplate x:Key="GeneralItemTemplate"
+                                                            >
+                <Grid x:ConnectionId='20' HorizontalAlignment="Stretch"
+                      ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="16" />
+                        <!--  icon  -->
+                        <ColumnDefinition Width="Auto" />
+                        <!--  command label  -->
+                        <ColumnDefinition Width="*" />
+                        <!--  key chord  -->
+                        <ColumnDefinition Width="16" />
+                        <!--  gutter for scrollbar  -->
+                    </Grid.ColumnDefinitions>
+
+                    <ContentPresenter x:ConnectionId='21' Grid.Column="0"
+                                      Width="16"
+                                      Height="16"
+                                                                                        />
+
+                    <StackPanel Grid.Column="1"
+                                HorizontalAlignment="Left"
+                                Orientation="Vertical">
+                        <local:HighlightedTextControl x:ConnectionId='24' HorizontalAlignment="Left"
+                                                                                                            
+                                                                                             />
+                        <local:HighlightedTextControl x:ConnectionId='25' HorizontalAlignment="Left"
+                                                                                                                
+                                                                                                
+                                                      TextBlockStyle="{StaticResource SubtitleTextStyle}"
+                                                                                                     />
+
+                    </StackPanel>
+                    <!--
+                        The block for the key chord is only visible
+                        when there's actual text set as the label.
+                        We're setting the accessibility view on the
+                        border and text block to Raw because otherwise,
+                        Narrator will read out the key chord. Problem is,
+                        it already did that because it was the list item's
+                        "AcceleratorKey". It's redundant.
+                    -->
+                    <Border x:ConnectionId='22' Grid.Column="2"
+                            Padding="2,0,2,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            AutomationProperties.AccessibilityView="Raw"
+                            Background="{ThemeResource FlyoutPresenterBackground}"
+                            Style="{StaticResource KeyChordBorderStyle}"
+                                                                                                                           >
+
+                        <TextBlock x:ConnectionId='23' AutomationProperties.AccessibilityView="Raw"
+                                   FontSize="12"
+                                   Style="{StaticResource KeyChordTextBlockStyle}"
+                                                                                  />
+                    </Border>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="NestedItemTemplate"
+                                                            >
+                <Grid x:ConnectionId='13' HorizontalAlignment="Stretch"
+                      ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="16" />
+                        <!--  icon  -->
+                        <ColumnDefinition Width="Auto" />
+                        <!--  command label  -->
+                        <ColumnDefinition Width="*" />
+                        <!--  key chord  -->
+                        <ColumnDefinition Width="16" />
+                        <!--  gutter for scrollbar  -->
+                    </Grid.ColumnDefinitions>
+
+                    <ContentPresenter x:ConnectionId='14' Grid.Column="0"
+                                      Width="16"
+                                      Height="16"
+                                                                                        />
+
+                    <StackPanel Grid.Column="1"
+                                HorizontalAlignment="Left"
+                                Orientation="Vertical">
+                        <local:HighlightedTextControl x:ConnectionId='17' HorizontalAlignment="Left"
+                                                                                                            
+                                                                                             />
+                        <local:HighlightedTextControl x:ConnectionId='18' HorizontalAlignment="Left"
+                                                                                                                
+                                                                                                
+                                                      TextBlockStyle="{StaticResource SubtitleTextStyle}"
+                                                                                                     />
+
+                    </StackPanel>
+
+                    <!--
+                        The block for the key chord is only visible
+                        when there's actual text set as the label.
+                        We're setting the accessibility view on the
+                        border and text block to Raw because otherwise,
+                        Narrator will read out the key chord. Problem is,
+                        it already did that because it was the list item's
+                        "AcceleratorKey". It's redundant.
+                    -->
+                    <Border x:ConnectionId='15' Grid.Column="2"
+                            Padding="2,0,2,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            AutomationProperties.AccessibilityView="Raw"
+                            Style="{StaticResource KeyChordBorderStyle}"
+                                                                                                                           >
+
+                        <TextBlock x:ConnectionId='16' AutomationProperties.AccessibilityView="Raw"
+                                   FontSize="12"
+                                   Style="{StaticResource KeyChordTextBlockStyle}"
+                                                                                  />
+                    </Border>
+
+                    <FontIcon Grid.Column="2"
+                              HorizontalAlignment="Right"
+                              FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                              FontSize="12"
+                              Glyph="&#xE76C;" />
+
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="TabItemTemplate"
+                                                            >
+                <Grid x:ConnectionId='3' HorizontalAlignment="Stretch"
+                                                                                 
+                      ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="16" />
+                        <!--  icon / progress  -->
+                        <ColumnDefinition Width="Auto" />
+                        <!--  command label  -->
+                        <ColumnDefinition Width="*" />
+                        <!--  gutter for indicators  -->
+                        <ColumnDefinition Width="Auto" />
+                        <!--  Indicators  -->
+                        <ColumnDefinition Width="16" />
+                        <!--  gutter for scrollbar  -->
+                    </Grid.ColumnDefinitions>
+
+                    <mux:ProgressRing x:ConnectionId='4' Grid.Column="0"
+                                      Width="15"
+                                      Height="15"
+                                      MinWidth="0"
+                                      MinHeight="0"
+                                                                                                                                 
+                                                                                                                                               
+                                                                                                                                   
+                                                                                                                        />
+
+                    <ContentPresenter x:ConnectionId='5' Grid.Column="0"
+                                      Width="16"
+                                      Height="16"
+                                                                                        />
+
+                    <local:HighlightedTextControl x:ConnectionId='6' Grid.Column="1"
+                                                  HorizontalAlignment="Left"
+                                                                                                        
+                                                                                         />
+
+                    <StackPanel Grid.Column="2"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+
+                        <FontIcon x:ConnectionId='8' Margin="0,0,8,0"
+                                  FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                  FontSize="12"
+                                  Glyph="&#xEA8F;"
+                                                                                                                         />
+
+                        <FontIcon x:ConnectionId='9' Margin="0,0,8,0"
+                                  FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                  FontSize="12"
+                                  Glyph="&#xE8A3;"
+                                                                                                                        />
+
+                        <FontIcon x:ConnectionId='10' x:Name="HeaderLockIcon"
+                                  Margin="0,0,8,0"
+                                  FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                  FontSize="12"
+                                  Glyph="&#xE72E;"
+                                                                                                                            />
+
+                        <FontIcon x:ConnectionId='11' x:Name="HeaderBroadcastIcon"
+                                  Margin="0,0,8,0"
+                                  FontFamily="Segoe MDL2 Assets"
+                                  FontSize="12"
+                                  Glyph="&#xEC05;"
+                                                                                                                                  />
+
+                    </StackPanel>
+
+                    <Ellipse x:ConnectionId='7' Grid.Column="4"
+                             Width="8"
+                             Height="8"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                                                                                                                                               />
+                </Grid>
+            </DataTemplate>
+
+            <local:PaletteItemTemplateSelector x:Key="PaletteItemTemplateSelector"
+                                               GeneralItemTemplate="{StaticResource GeneralItemTemplate}"
+                                               NestedItemTemplate="{StaticResource NestedItemTemplate}"
+                                               TabItemTemplate="{StaticResource TabItemTemplate}" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="6*" />
+            <ColumnDefinition Width="2*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="8*" />
+            <RowDefinition Height="2*" />
+        </Grid.RowDefinitions>
+
+        <Grid x:ConnectionId='28' x:Name="_backdrop"
+              Grid.Row="0"
+              Grid.Column="1"
+              Margin="8"
+              Padding="0,8,0,0"
+              HorizontalAlignment="Stretch"
+              VerticalAlignment="Top"
+              Background="{ThemeResource FlyoutPresenterBackground}"
+              BorderBrush="{ThemeResource FlyoutBorderThemeBrush}"
+              BorderThickness="{ThemeResource FlyoutBorderThemeThickness}"
+              CornerRadius="{ThemeResource OverlayCornerRadius}"
+                                                      
+              Shadow="{StaticResource SharedShadow}"
+              Translation="0,0,32">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <TextBox x:ConnectionId='29' x:Name="_searchBox"
+                     Grid.Row="0"
+                     Margin="8,0,8,8"
+                     Padding="18,8,8,8"
+                     IsSpellCheckEnabled="False"
+                                                                                     
+                     Text=""
+                                                     >
+                <TextBox.ContextFlyout>
+                    <mtu:TextMenuFlyout />
+                </TextBox.ContextFlyout>
+            </TextBox>
+
+            <TextBlock x:ConnectionId='30' x:Name="_prefixCharacter"
+                       Grid.Row="0"
+                       Margin="8,0,8,8"
+                       Padding="8,0,0,0"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                       FontSize="14"
+                                                                   
+                                                                                                                     />
+
+            <StackPanel x:ConnectionId='31' Grid.Row="1"
+                        Margin="8,0,8,8"
+                        Orientation="Horizontal"
+                                                                                                                       >
+
+                <Button x:ConnectionId='37' x:Name="_parentCommandBackButton"
+                        x:Uid="ParentCommandBackButton"
+                        VerticalAlignment="Center"
+                                                      
+                        ClickMode="Press">
+                    <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                              FontSize="11"
+                              Glyph="&#xE76b;" />
+                </Button>
+
+                <TextBlock x:ConnectionId='38' x:Name="_parentCommandText"
+                           Padding="16,4"
+                           VerticalAlignment="Center"
+                           FontStyle="Italic"
+                                                                          />
+            </StackPanel>
+
+            <Border x:ConnectionId='32' Grid.Row="1"
+                    Margin="8,0,8,8"
+                    Padding="16,12"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource ParsedCommandLineBorderStyle}"
+                                                                                                                       >
+
+                <ScrollViewer MaxHeight="200"
+                              VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:ConnectionId='36' FontStyle="Italic"
+                                                                                 
+                               TextWrapping="Wrap" />
+                </ScrollViewer>
+            </Border>
+
+            <Border x:ConnectionId='33' x:Name="_noMatchesText"
+                    Grid.Row="3"
+                    Height="36"
+                    Margin="8,0,8,8"
+                    Visibility="Collapsed">
+                <TextBlock x:ConnectionId='35' Padding="12,0"
+                           VerticalAlignment="Center"
+                           FontStyle="Italic"
+                                                                      />
+            </Border>
+
+            <ListView x:ConnectionId='34' x:Name="_filteredActionsView"
+                      Grid.Row="3"
+                      Padding="4,-2,4,6"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch"
+                      AllowDrop="False"
+                      CanReorderItems="False"
+                                                                    
+                                                                          
+                      IsItemClickEnabled="True"
+                                                  
+                                                            
+                                                                  
+                      SelectionMode="Single"
+                      Style="{StaticResource NoAnimationsPlease}" />
+
+        </Grid>
+
+
+    </Grid>
+</UserControl>
+

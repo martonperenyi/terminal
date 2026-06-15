@@ -1,0 +1,138 @@
+﻿<!--
+    Copyright (c) Microsoft Corporation. All rights reserved. Licensed under
+    the MIT License. See LICENSE in the project root for license information.
+-->
+<Page x:ConnectionId='1' x:Class="Microsoft.Terminal.Settings.Editor.GlobalAppearance"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="using:Microsoft.Terminal.Settings.Editor"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:model="using:Microsoft.Terminal.Settings.Model"
+      xmlns:mtu="using:Microsoft.Terminal.UI"
+      xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+      mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="CommonResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <DataTemplate x:Key="EnumComboBoxTemplate"
+                                                      >
+                <TextBlock x:ConnectionId='3'                                       />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <StackPanel Style="{StaticResource SettingsStackStyle}">
+        <!--  Theme  -->
+        <local:SettingContainer x:Uid="Globals_Theme">
+            <ComboBox x:ConnectionId='18' AutomationProperties.AccessibilityView="Content"
+                                                                             
+                                                                                 
+                      Style="{StaticResource ComboBoxSettingStyle}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate                         >
+                        <TextBlock x:ConnectionId='20'                                                                                                />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </local:SettingContainer>
+
+        <!--  Position of new tab  -->
+        <local:SettingContainer x:Uid="Globals_NewTabPosition">
+            <ComboBox x:ConnectionId='17' AutomationProperties.AccessibilityView="Content"
+                      ItemTemplate="{StaticResource EnumComboBoxTemplate}"
+                                                                                      
+                                                                                          
+                      Style="{StaticResource ComboBoxSettingStyle}" />
+        </local:SettingContainer>
+
+        <!--  Show Titlebar  -->
+        <local:SettingContainer x:Uid="Globals_ShowTitlebar">
+            <ToggleSwitch x:ConnectionId='16'                                                          
+                          Style="{StaticResource ToggleSwitchInExpanderStyle}"
+                                                                           />
+        </local:SettingContainer>
+
+        <!--  Always show tabs  -->
+        <local:SettingContainer x:Uid="Globals_AlwaysShowTabs">
+            <ToggleSwitch x:ConnectionId='15'                                                                                             
+                                                                               
+                          Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+        </local:SettingContainer>
+
+        <!--  Show tabs in full screen  -->
+        <local:SettingContainer x:Uid="Globals_ShowTabsFullscreen">
+            <ToggleSwitch x:ConnectionId='14'                                                          
+                          Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+        </local:SettingContainer>
+
+        <!--  Show Acrylic in Tab Row  -->
+        <local:SettingContainer x:Uid="Globals_AcrylicTabRow">
+            <ToggleSwitch x:ConnectionId='13'                                                          
+                          Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+        </local:SettingContainer>
+
+        <!--  Show Title in Titlebar  -->
+        <local:SettingContainer x:Uid="Globals_ShowTitleInTitlebar">
+            <ToggleSwitch x:ConnectionId='12'                                                           
+                          Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+        </local:SettingContainer>
+
+        <!--  Always on Top  -->
+        <local:SettingContainer x:Uid="Globals_AlwaysOnTop">
+            <ToggleSwitch x:ConnectionId='11'                                                   
+                          Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+        </local:SettingContainer>
+
+        <!--  Tab Width Mode  -->
+        <local:SettingContainer x:Uid="Globals_TabWidthMode">
+            <ComboBox x:ConnectionId='10' AutomationProperties.AccessibilityView="Content"
+                      ItemTemplate="{StaticResource EnumComboBoxTemplate}"
+                                                                                    
+                                                                                        
+                      Style="{StaticResource ComboBoxSettingStyle}" />
+        </local:SettingContainer>
+
+        <!--  Disable Animations  -->
+        <!--  NOTE: the UID is "DisablePaneAnimationsReversed" not "DisablePaneAnimations". See GH#9124 for more details.  -->
+        <local:SettingContainer x:Uid="Globals_DisableAnimationsReversed">
+            <ToggleSwitch x:ConnectionId='9'                                                                 
+                          Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+        </local:SettingContainer>
+
+        <!--  Always Show Notification Icon  -->
+        <local:SettingContainer x:Uid="Globals_AlwaysShowNotificationIcon">
+            <ToggleSwitch x:ConnectionId='8'                                                                  
+                          Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+        </local:SettingContainer>
+
+        <!--  Minimize To Notification Area  -->
+        <local:SettingContainer x:Uid="Globals_MinimizeToNotificationArea">
+            <ToggleSwitch x:ConnectionId='7'                                                                  
+                          Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+        </local:SettingContainer>
+
+        <!--  Automatically hide window  -->
+        <local:SettingContainer x:Uid="Globals_AutoHideWindow">
+            <ToggleSwitch x:ConnectionId='6'                                                      
+                          Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+        </local:SettingContainer>
+
+        <!--  Show Admin Shield  -->
+        <local:SettingContainer x:Uid="Globals_ShowAdminShield">
+            <ToggleSwitch x:ConnectionId='5'                                                       
+                          Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+        </local:SettingContainer>
+
+        <!--  Enable Unfocused Acrylic  -->
+        <local:SettingContainer x:Uid="Globals_EnableUnfocusedAcrylic">
+            <ToggleSwitch x:ConnectionId='4'                                                              
+                          Style="{StaticResource ToggleSwitchInExpanderStyle}" />
+        </local:SettingContainer>
+    </StackPanel>
+</Page>
+
