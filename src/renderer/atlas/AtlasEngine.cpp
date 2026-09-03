@@ -619,6 +619,24 @@ try
         const auto cursorWidth = 1 + (options.fIsDoubleWidth & (options.cursorType != CursorType::VerticalBar));
         const auto top = options.coordCursor.y;
         const auto bottom = top + 1;
+
+        // options.coordCursor is relative to the text buffer's viewport, whereas _p.rows is
+        // sized to this engine's viewport. The two are updated on separate paths -
+        // Renderer::_updateCursorInfo() reads _pData->GetViewport(), while _p.rows is resized
+        // from whatever AtlasEngine::UpdateViewport() was last told - so a viewport change
+        // that lands between the two leaves us with a cursor row that doesn't belong to this
+        // frame's rows. Moving a tab into another window resizes the terminal underneath the
+        // render thread and hits exactly that window. _p.rows[top] then loads a garbage
+        // ShapedRow* and dereferencing it takes down every window in the process, because
+        // Buffer's bounds assert is compiled out of release builds.
+        // A cursor outside of the viewport isn't drawn anyway - the rect below is clamped to
+        // viewportCellCount and would come out empty - so bail out instead of reading out of
+        // bounds.
+        if (top < 0 || static_cast<size_t>(top) >= _p.rows.size())
+        {
+            return S_OK;
+        }
+
         const auto shift = gsl::narrow_cast<u8>(_p.rows[top]->lineRendition != LineRendition::SingleWidth);
         auto left = options.coordCursor.x - (_api.viewportOffset.x >> shift);
         auto right = left + cursorWidth;
